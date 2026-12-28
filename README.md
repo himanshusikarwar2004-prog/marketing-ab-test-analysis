@@ -1,97 +1,87 @@
-# Marketing A/B Test Analysis (Python Statistics Portfolio Project)
+# Marketing A/B Test Analysis (Real Kaggle Dataset · 588,101 Users)
 
-**Business Question:** *Did the new ad campaign actually improve conversions, and should we launch it?*
+**Business Question:** *Did the new ad campaign actually improve conversions compared to the PSA control group, and should we launch?*
 
-End-to-end **A/B Testing & Experimentation** analysis in Python (`Pandas`, `NumPy`, `SciPy`, `Matplotlib`, `Seaborn`) covering **data hygiene**, **Sample Ratio Mismatch (SRM) check**, **conversion lift with 95% confidence intervals**, **two-proportion z-test & chi-square significance testing**, **statistical power**, **ad-frequency fatigue analysis**, and a clear **LAUNCH / DO NOT LAUNCH decision**.
+End-to-end **Marketing Experimentation & Statistical Analysis** in Python (`Pandas`, `NumPy`, `SciPy`, `Matplotlib`, `Seaborn`) featuring an **executed Jupyter Notebook**, honest **96/4 holdout diagnostics**, **two-proportion z-test & chi-square testing**, **95% Wilson/Wald confidence intervals**, **Cohen's h**, **observational selection-bias critique**, and an **interactive dark-mode web scorecard**.
 
-> **Skills Shown:** Experimental Design · SRM Verification · Hypothesis Testing · Confidence Intervals & Power · Segmentation · Decision-Making
->
-> **Note:** Uses a reproducible **synthetic Kaggle Marketing A/B-schema dataset** (`seed=42`, `20,012` raw rows) generated via `generate_ab_data.py`.
+[![Live Scorecard](https://img.shields.io/badge/Interactive%20Scorecard-GitHub%20Pages-0F766E?style=for-the-badge)](https://himanshusikarwar2004-prog.github.io/marketing-ab-test-analysis/)
+[![Dataset](https://img.shields.io/badge/Dataset-Kaggle%20Marketing%20A%2FB%20(588k)-2563EB?style=for-the-badge)](./data/marketing_AB.csv)
+[![License: MIT](https://img.shields.io/badge/License-MIT-slate?style=for-the-badge)](./LICENSE)
 
 ---
 
 ## Executive Decision Scorecard
 ![Marketing A/B Test Executive Scorecard](./outputs/charts/04_ab_executive_summary.png)
 
-> **FINAL RECOMMENDATION: LAUNCH** — The ad campaign delivers a statistically significant **+1.42 pp absolute lift (+63.07% relative lift, p = 3.22 × 10⁻⁹)** with a clean 50/50 split (**SRM PASS**) and **~1,417 incremental conversions per 100,000 users**.
+> **FINAL RECOMMENDATION: CONTINUE / LAUNCH (with Guardrails)** — The ad campaign delivers a statistically significant **+0.77 pp absolute lift (+43.09% relative lift, z = 7.37, p = 1.71 × 10⁻¹³)**, translating to **~769 incremental conversions per 100,000 users**.
+>
+> **Interactive Version:** Toggle between Conversion Rates and Incremental Lift at [`docs/index.html` → GitHub Pages](https://himanshusikarwar2004-prog.github.io/marketing-ab-test-analysis/).
 
 ---
 
-## Step 1: Data Hygiene & Group Size Check (SRM)
-
-| Check | Result | Status |
-| --- | --- | :---: |
-| Raw rows loaded | 20,012 (`12` duplicate `user_id`s removed) | CLEAN |
-| Clean unique users | **20,000** | CLEAN |
-| Treatment (`ad`) group size | **9,938** (49.69%) | BALANCED |
-| Control (`psa`) group size | **10,062** (50.31%) | BALANCED |
-| **SRM Chi-Square Check (50/50)** | χ² = **0.7688**, **p = 0.3806** (≥ 0.05) | **PASS** |
+## Step 1: Hygiene & Group Balance (Honest 96/4 Holdout Audit)
+| Check | Result | Interpretation |
+| --- | --- | --- |
+| Clean unique users | **588,101** (`0` duplicate `user_id`s) | Clean |
+| Treatment (`ad`) | **564,577** (**96.0%**) | Large exposure group |
+| Control (`psa`) | **23,524** (**4.0%**) | Small holdout |
+| Naive 50/50 SRM test | χ² = **497,768.83**, `p ≈ 0` | **Expected FAIL** (not a 50/50 split) |
+| Intended 96/4 holdout check | χ² = **0.0000**, **`p = 0.9998`** | **Matches 96/4 design** |
+| Avg total ads shown (`ad` vs `psa`) | `24.82` vs `24.76` (median `13` vs `12`) | Exposure balanced |
 
 ---
 
-## Step 2: Conversion Rates & Statistical Significance
-
+## Step 2: Conversion Rates & Significance Testing
 ![Conversion Rate Comparison with 95% CI](./outputs/charts/01_conversion_lift_ci.png)
 
-| Metric | Value |
+| Metric | Verified Result |
 | --- | ---: |
-| **Control (`psa`) Conversion Rate** | **2.25%** (226 / 10,062) |
-| **Treatment (`ad`) Conversion Rate** | **3.66%** (364 / 9,938) |
-| **Absolute Lift** | **+1.42 percentage points** |
-| **Relative Lift** | **+63.07%** |
-| **95% Confidence Interval (Lift)** | **+0.95 pp to +1.89 pp** |
-| **Two-Proportion Z-Test** | z = **5.92**, **p = 3.22 × 10⁻⁹** |
-| **Chi-Square Independence Test** | χ² = **35.05**, **p = 3.22 × 10⁻⁹** |
-| **Effect Size (Cohen's h)** | **0.0843** |
-| **Post-Hoc Statistical Power** | **100.0%** (α = 0.05, two-sided) |
-| **Projected Incremental Conversions** | **+1,417 per 100,000 users** |
+| **Control (`psa`) Conversion Rate** | **1.785%** (`420 / 23,524`) |
+| **Treatment (`ad`) Conversion Rate** | **2.555%** (`14,423 / 564,577`) |
+| **Absolute Lift** | **+0.769 percentage points** |
+| **Relative Lift** | **+43.09%** |
+| **95% Confidence Interval (Lift)** | **[+0.595 pp, +0.943 pp]** |
+| **Two-Proportion Z-Test** | z = **7.37**, **`p = 1.71 × 10⁻¹³`** |
+| **Chi-Square Independence Test** | χ² = **54.32**, **`p = 1.71 × 10⁻¹³`** |
+| **Effect Size (Cohen's h)** | **0.053** |
+| **Post-Hoc Statistical Power** | **100.0%** (`α = 0.05`) |
+| **Projected Incremental Conversions** | **+769 per 100,000 users** |
 
 ---
 
-## Step 3: Timing & Ad Frequency Insights
+## Step 3: Timing & Ad Exposure Diagnostics
 
-### Day of Week & Peak Hour
+### Day of Week & Peak Hours
 ![Conversion Rate by Day and Hour](./outputs/charts/02_day_hour_conversion.png)
-- Strongest incremental lift occurs mid-week: **Wednesday (+3.00 pp)** and **Tuesday (+2.74 pp)**, vs weekends (**Saturday +0.61 pp**, **Sunday +0.56 pp**).
+- Strongest ad conversion rates: **Monday (`3.32%`, `+1.07 pp`)** and **Tuesday (`3.04%`, `+1.60 pp`)**.
+- Peak hours: **14:00–21:00 (`2.68%–3.09%`)** vs dead zones **02:00–04:00 (`0.76%–1.59%`)**.
 
-### Ad Exposure Frequency (Detecting Ad Fatigue)
+### Ad Exposure Volume & Selection-Bias Caveat
 ![Ad Exposure Frequency Curve](./outputs/charts/03_ad_frequency_curve.png)
 
-| Total Ads Shown | Treatment (`ad`) Conv. | Control (`psa`) Conv. | Lift (pp) |
+| Total Ads Shown | `ad` Conv. % | `psa` Conv. % | Lift (pp) |
 | --- | ---: | ---: | ---: |
-| 1 – 10 ads | 2.89% | 2.61% | +0.27 pp |
-| 11 – 25 ads | 3.25% | 1.91% | +1.34 pp |
-| 26 – 60 ads | 4.44% | 2.63% | +1.81 pp |
-| **61 – 120 ads** | **4.65%** | 1.74% | **+2.91 pp (Peak)** |
-| **121+ ads** | 3.59% | 1.63% | +1.96 pp (Fatigue) |
+| 1 – 10 | 0.33% | 0.40% | -0.07 pp |
+| 11 – 25 | 1.02% | 1.00% | +0.02 pp |
+| 26 – 50 | 3.54% | 2.66% | +0.88 pp |
+| **51 – 100** | **11.63%** | 5.77% | **+5.86 pp** |
+| **101 – 200** | **17.68%** | 10.64% | **+7.04 pp** |
+| 201+ | 15.58% | 15.50% | +0.07 pp |
+
+> **Critical Analytical Caveat:** Notice that even the **PSA control group** climbs from **0.40%** (1–10 ads) to **15.50%** (201+ ads). That proves **selection bias** — users seeing more ads are inherently more active, higher-intent users. Never assume higher ad volume *alone* caused the jump without running a randomized frequency-cap experiment.
 
 ---
 
-## Step 4: Launch Recommendation & Guardrails
-1. **Launch the Ad Campaign (100% Rollout):** Both the SRM check (**p = 0.38**) and significance tests (**p = 3.22 × 10⁻⁹**, 95% CI entirely above zero) strongly support rollout.
-2. **Apply a Frequency Cap (~100–120 Ads/User):** Conversions peak at **61–120 ads (4.65%)** and decline beyond **120 ads (3.59%)**. Capping frequency prevents wasted ad spend and user annoyance.
-3. **Shift Budget Toward Tue–Wed:** Allocate heavier bid weight to **Tuesday (+2.74 pp)** and **Wednesday (+3.00 pp)** where incremental lift is 4–5× higher than weekends.
-4. **Track Post-Launch Guardrails:** Monitor CAC, unsubscribe/ad-block complaints, and 14-day retention during the first 2 weeks after full launch.
+## Recommendations
+1. **Continue / Launch the Ad Campaign** — Statistically strong, practically meaningful uplift (**+43.1% relative**, **+769 conversions per 100k users**).
+2. **Shift Budget to Mon–Tue & 2 PM–9 PM** — Reduce spend during 12 AM–4 AM low-converting hours.
+3. **Run a Follow-Up Randomized Frequency-Cap Test** — Isolate true causal lift across `25–50`, `51–100`, and `101–200` ad caps (removing selection bias).
 
 ---
 
-## Repository Structure
-```text
-marketing-ab-test-analysis/
-├── data/marketing_ab.csv                  # Synthetic Kaggle-schema dataset (20,012 rows)
-├── outputs/
-│   ├── charts/                            # 4 high-resolution analytical & scorecard PNGs
-│   └── summary_metrics.json               # All verified stats, CIs, SRM & segment metrics
-├── generate_ab_data.py
-├── analysis.py
-├── requirements.txt
-└── README.md
-```
-
-## How to Run Locally
-```bash
-git clone https://github.com/himanshusikarwar2004-prog/marketing-ab-test-analysis.git
-cd marketing-ab-test-analysis
-pip install -r requirements.txt
-python3 analysis.py
-```
+## Repository Contents
+- [`marketing_ab_test.ipynb`](./marketing_ab_test.ipynb) — **Fully executed Jupyter Notebook** with tables & embedded charts
+- [`docs/index.html`](./docs/index.html) — Interactive dark-mode Experiment Scorecard (Chart.js)
+- [`data/marketing_AB.csv`](./data/marketing_AB.csv) — Real Kaggle dataset (`588,101` rows)
+- [`analysis.py`](./analysis.py) — Full reproducible Python statistics pipeline
+- [`outputs/summary_metrics.json`](./outputs/summary_metrics.json) — Verified metrics JSON
