@@ -1,0 +1,100 @@
+{
+  "hygiene": {
+    "raw_rows": 20012,
+    "duplicate_users_removed": 12,
+    "clean_users": 20000
+  },
+  "srm_check": {
+    "n_ad": 9938,
+    "n_psa": 10062,
+    "ad_share_pct": 49.69,
+    "psa_share_pct": 50.31,
+    "chi2": 0.7688,
+    "p_value": 0.3806,
+    "passed": true
+  },
+  "conversion": {
+    "x_ad": 364,
+    "x_psa": 226,
+    "rate_ad_pct": 3.663,
+    "rate_psa_pct": 2.246,
+    "abs_lift_pp": 1.417,
+    "rel_lift_pct": 63.07,
+    "ci_95_low_pp": 0.947,
+    "ci_95_high_pp": 1.886,
+    "incremental_per_100k": 1417
+  },
+  "tests": {
+    "z_stat": 5.92,
+    "z_p_value": 3.218e-09,
+    "chi2_stat": 35.047,
+    "chi2_p_value": 3.218e-09,
+    "cohens_h": 0.0843,
+    "statistical_power_pct": 100.0
+  },
+  "by_ad_bucket": {
+    "1-10": {
+      "ad": 2.89,
+      "psa": 2.61,
+      "lift_pp": 0.27
+    },
+    "11-25": {
+      "ad": 3.25,
+      "psa": 1.91,
+      "lift_pp": 1.34
+    },
+    "26-60": {
+      "ad": 4.44,
+      "psa": 2.63,
+      "lift_pp": 1.81
+    },
+    "61-120": {
+      "ad": 4.65,
+      "psa": 1.74,
+      "lift_pp": 2.91
+    },
+    "121+": {
+      "ad": 3.59,
+      "psa": 1.63,
+      "lift_pp": 1.96
+    }
+  },
+  "by_day": {
+    "Monday": {
+      "ad": 3.76,
+      "psa": 2.03,
+      "lift_pp": 1.73
+    },
+    "Tuesday": {
+      "ad": 4.92,
+      "psa": 2.18,
+      "lift_pp": 2.74
+    },
+    "Wednesday": {
+      "ad": 4.87,
+      "psa": 1.87,
+      "lift_pp": 3.0
+    },
+    "Thursday": {
+      "ad": 3.31,
+      "psa": 2.68,
+      "lift_pp": 0.64
+    },
+    "Friday": {
+      "ad": 2.93,
+      "psa": 2.31,
+      "lift_pp": 0.63
+    },
+    "Saturday": {
+      "ad": 2.69,
+      "psa": 2.08,
+      "lift_pp": 0.61
+    },
+    "Sunday": {
+      "ad": 3.14,
+      "psa": 2.58,
+      "lift_pp": 0.56
+    }
+  },
+  "decision": "LAUNCH"
+}
